@@ -268,7 +268,7 @@ The reset email is dispatched asynchronously. A successful request returns the s
 
 ### Rate Limits
 
-Requests are limited to 2 per 5 minutes for the same institute and email by the API throttle. The public-account limiter also allows up to 20 requests per hour per IP address and 3 requests per hour per email address. Exceeding a limit returns `429 Too Many Requests` with a `detail` message. A temporary rate-limit service failure returns `503 Service Unavailable`.
+Requests are limited to 2 per 5 minutes for the same institute and email by the API throttle. The public-account limiter also allows up to 20 requests per hour per IP address and 3 requests per hour per email address. Exceeding a limit returns `429 Too Many Requests` with a `detail` message. A temporary rate-limit service failure returns `503 Service Unavailable` with the plain-text body `Service temporarily unavailable. Please try again later.`
 
 ### Request Example
 
@@ -344,19 +344,20 @@ All fields below are optional. Fields not included in the request are unchanged.
 | last_name | string | Last name | Optional; maximum 200 characters and name validation applies. |
 | email | string | Email address | Optional; must be a valid email address, or blank. |
 | birth_date | string | Birth date | Optional; format `DD/MM/YYYY`. |
-| gender_code | integer | Gender code | Optional; must be a supported gender choice. |
+| gender_code | string | Gender | Optional; must be one of `male`, `female`, or `trans`. |
 | address1 | string | Address line 1 | Optional; maximum 100 characters. |
 | address2 | string | Address line 2 | Optional; maximum 100 characters. |
 | city | string | City | Optional; maximum 100 characters. |
 | zip | string | Postal/PIN code | Optional; maximum 10 characters. |
 | state_code | string | State or province code | Optional; must be a supported ISO 3166-2 code. |
 | phone | string | Phone number | Optional; blank or exactly 10 digits. |
+| photo | string | Base64-encoded profile photo | Optional; the image is decoded and processed using the crop parameters. Invalid Base64 data returns a photo validation error. |
 | x_offset | integer | Horizontal photo crop offset | Optional. |
 | y_offset | integer | Vertical photo crop offset | Optional. |
 | crop_height | integer | Photo crop height | Optional. |
 | crop_width | integer | Photo crop width | Optional. |
 
-The password is updated without requiring the old password and is never included in the response. Profile image fields, `username`, `display_name`, and the generated image URLs are response-only fields for this endpoint.
+The password is updated without requiring the old password and is never included in the response. `username`, `display_name`, and the generated image URLs are response-only fields for this endpoint. When `photo` is supplied, the view updates the photo and generated image fields using the crop parameters.
 
 ### Request Example
 
