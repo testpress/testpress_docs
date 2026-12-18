@@ -268,7 +268,7 @@ The reset email is dispatched asynchronously. A successful request returns the s
 
 ### Rate Limits
 
-Requests are limited to 2 per 5 minutes for the same institute and email by the API throttle. The public-account limiter also allows up to 20 requests per hour per IP address and 3 requests per hour per email address. Exceeding a limit returns `429 Too Many Requests` with a `detail` message. A temporary rate-limit service failure returns `503 Service Unavailable` with the plain-text body `Service temporarily unavailable. Please try again later.`
+Allows to 20 requests per hour per IP address and 3 requests per hour per email address. Exceeding a limit returns `429 Too Many Requests` with a `detail` message.
 
 ### Request Example
 
@@ -357,7 +357,7 @@ All fields below are optional. Fields not included in the request are unchanged.
 | crop_height | integer | Photo crop height | Optional. |
 | crop_width | integer | Photo crop width | Optional. |
 
-The password is updated without requiring the old password and is never included in the response. `username`, `display_name`, and the generated image URLs are response-only fields for this endpoint. When `photo` is supplied, the view updates the photo and generated image fields using the crop parameters.
+The password is updated without requiring the old password and is never included in the response. `username`, `display_name`, and the generated image URLs are response-only fields for this endpoint. When `photo` is supplied, the backend updates the photo and generated image fields using the crop parameters.
 
 ### Request Example
 
