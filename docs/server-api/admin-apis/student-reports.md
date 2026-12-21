@@ -2,6 +2,9 @@
 sidebar_position: 5
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Student Reports
 
 Use these APIs to retrieve a student's learning activity, exam performance and class attendance.
