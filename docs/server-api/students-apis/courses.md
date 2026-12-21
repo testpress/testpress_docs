@@ -110,11 +110,13 @@ print(response.text)
 | order | integer | Configured display order. |
 | external_content_link | string or null | External destination associated with the course. |
 | external_link_label | string | Label to display for the external link. |
+| enrollment_reason | string or null | Reason associated with the student's course enrollment. |
 | enable_discussions | boolean | Whether discussions are enabled. |
 | device_access_control | string | Device-access policy configured for the course. |
 | allowed_devices | string | Human-readable list of devices on which the course can be accessed. |
 | layout | string | Course-content layout, such as `list` or `tree`. |
 | tag_ids | array | IDs of tags associated with the course. Resolve these IDs using `results.tags`. |
+| requires_approval | boolean | Whether the course requires approval before enrollment. |
 | enable_progressive_lock | boolean | Whether course contents use progressive locking. |
 | max_allowed_views_per_video | integer or null | Maximum permitted views of each video, or `null` when unrestricted. |
 | max_allowed_watch_minutes | integer or null | Maximum permitted video watch time in minutes, or `null` when unrestricted. |
@@ -153,11 +155,13 @@ The example contains one record of each type. The `courses`, `tags`, and `user_c
         "order": 7,
         "external_content_link": null,
         "external_link_label": "Register Here",
+        "enrollment_reason": "Enrolled through assigned batch",
         "enable_discussions": true,
         "device_access_control": "All Platforms",
         "allowed_devices": "web, mobile app, desktop app",
         "layout": "list",
         "tag_ids": [208],
+        "requires_approval": false,
         "enable_progressive_lock": false,
         "max_allowed_views_per_video": null,
         "max_allowed_watch_minutes": null,
@@ -174,6 +178,7 @@ The example contains one record of each type. The `courses`, `tags`, and `user_c
       {
         "id": 32466,
         "user": 1639,
+        "course": 1583,
         "course_id": 1583,
         "total_video_attempts": 1,
         "total_unique_video_attempts": 1,
@@ -200,7 +205,7 @@ The example contains one record of each type. The `courses`, `tags`, and `user_c
 }
 ```
 
-Match a progress record to its course using `user_course_credits[].course_id`. The `course_completion_percentage` is based on unique attempted contents divided by the course's `contents_count`, capped at 100.
+Match a progress record to its course using `user_course_credits[].course_id` and `courses[].id`. The `course_completion_percentage` is calculated as `total_unique_attempts / contents_count × 100`, rounded to two decimal places and capped at `100.0`. It is `0` when the course has no contents or the student has no unique attempts.
 
 ## Get Course Details
 
