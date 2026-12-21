@@ -27,7 +27,7 @@ This endpoint allows you to get the list of courses.
   <tr>
     <td>authorization</td>
     <td>string</td>
-    <td>Authentication token to track down who is accessing the API. E.g. JWT Token</td>
+    <td>Required admin authentication token, for example <code>JWT &lt;admin_token&gt;</code>.</td>
   </tr>
 </table>
 
@@ -1705,17 +1705,17 @@ This endpoint allows you to get the list of course's contents.
 <details>
 <summary><b> GET</b> https://lmsdemo.testpress.in/api/v3/admin/courses/:user_id/available/ <br/> <b>Get Available Courses for a User</b></summary>
 
-This endpoint allows you to get the list of courses available for a particular user
+This endpoint retrieves the courses available to a specified student together with the student's course-wise learning progress and activity statistics.
 
 ### Parameters
 
-#### Query
+#### Path
 
 <table>
   <tr>
     <td>user_id</td>
-    <td>string</td>
-    <td>Unique Id of the User</td>
+    <td>integer</td>
+    <td>Unique ID of the student.</td>
   </tr>
 </table>
 
@@ -1738,7 +1738,7 @@ This endpoint allows you to get the list of courses available for a particular u
 <pre>
 
 {
-  "count": 2,
+  "count": 1,
   "next": null,
   "previous": null,
   "per_page": 100,
@@ -1746,69 +1746,103 @@ This endpoint allows you to get the list of courses available for a particular u
     "courses": [
       {
         "id": 835,
-        "title": "BTREE AWS",
+        "title": "Mathematics Foundation",
         "description": "",
-        "image": "https://d36vpug2b5drql.cloudfront.net/static/courses/general/1442850373_115.png",
+        "image": "https://cdn.testpress.in/courses/mathematics-foundation.png",
         "created_by": 74,
-        "created": "2024-06-19T15:02:24.859569+05:30",
-        "modified": "2024-06-21T18:40:10.591087+05:30",
+        "created": "2026-01-10T09:30:00+05:30",
+        "modified": "2026-02-14T16:20:00+05:30",
         "contents_url": "https://lmsdemo.testpress.in/api/v3/courses/835/contents/",
-        "slug": "btree-aws",
-        "chapters_count": 1,
-        "contents_count": 5,
-        "exams_count": 1,
-        "videos_count": 1,
-        "attachments_count": 1,
-        "html_contents_count": 0,
-        "video_conferences_count": 1,
-        "live_streams_count": 1,
-        "order": 282,
-        "external_content_link": null,
-        "external_link_label": "Register Here",
-        "enable_discussions": false,
-        "device_access_control": "Both Web and Mobile App",
-        "layout": "list",
-        "tag_ids": [],
-        "enable_progressive_lock": false,
-        "max_allowed_views_per_video": null,
-        "max_allowed_watch_minutes": null,
-        "allow_custom_test_generation": false
-      },
-      {
-        "id": 834,
-        "title": "Special class Biology",
-        "description": "",
-        "image": "https://d36vpug2b5drql.cloudfront.net/static/courses/general/1442850373_115.png",
-        "created_by": 74,
-        "created": "2024-06-13T11:25:24.427201+05:30",
-        "modified": "2024-07-01T11:13:59.470031+05:30",
-        "contents_url": "https://lmsdemo.testpress.in/api/v3/courses/834/contents/",
-        "slug": "content-move-check",
-        "chapters_count": 3,
-        "contents_count": 17,
+        "slug": "mathematics-foundation",
+        "chapters_count": 4,
+        "contents_count": 20,
         "exams_count": 4,
-        "videos_count": 4,
+        "videos_count": 6,
         "attachments_count": 2,
-        "html_contents_count": 2,
+        "html_contents_count": 3,
         "video_conferences_count": 2,
-        "live_streams_count": 3,
-        "order": 281,
+        "live_streams_count": 2,
+        "order": 12,
         "external_content_link": null,
-        "external_link_label": "Register Here",
-        "enable_discussions": false,
+        "external_link_label": null,
+        "enrollment_reason": "Enrolled through assigned batch",
+        "enable_discussions": true,
         "device_access_control": "Both Web and Mobile App",
+        "allowed_devices": "web, mobile app",
         "layout": "list",
         "tag_ids": [],
+        "requires_approval": false,
         "enable_progressive_lock": false,
         "max_allowed_views_per_video": null,
         "max_allowed_watch_minutes": null,
         "allow_custom_test_generation": false
       }
     ],
-    "tags": []
+    "tags": [],
+    "user_course_credits": [
+      {
+        "id": 32466,
+        "user": 1639,
+        "course": 835,
+        "course_id": 835,
+        "total_video_attempts": 5,
+        "total_unique_video_attempts": 3,
+        "total_html_attempts": 2,
+        "total_unique_html_attempts": 1,
+        "total_exam_attempts": 4,
+        "total_unique_exam_attempts": 2,
+        "total_quiz_attempts": 2,
+        "total_unique_quiz_attempts": 1,
+        "video_watched_duration": "5400.0000",
+        "total_video_conference_attempts": 2,
+        "total_unique_video_conference_attempts": 1,
+        "total_attachment_attempts": 1,
+        "total_unique_attachment_attempts": 1,
+        "total_live_stream_attempts": 2,
+        "total_unique_live_stream_attempts": 1,
+        "total_assignment_attempts": 1,
+        "total_unique_assignment_attempts": 1,
+        "total_unique_attempts": 11,
+        "course_completion_percentage": 55.0
+      }
+    ]
   }
 }
 </pre>
 </details>
+
+### Response fields
+
+The `courses` array contains the courses available to the student. The `tags` array contains the tags associated with those courses. Each object in `user_course_credits` contains the student's progress for one course.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `user_course_credits[].id` | integer | User-course progress record ID. |
+| `user_course_credits[].user` | integer | Student ID. |
+| `user_course_credits[].course` | integer | Course ID. |
+| `user_course_credits[].course_id` | integer | Course ID used to associate this progress record with `courses[].id`. |
+| `user_course_credits[].total_video_attempts` | integer or null | Total video attempts. |
+| `user_course_credits[].total_unique_video_attempts` | integer or null | Unique video contents attempted. |
+| `user_course_credits[].total_html_attempts` | integer or null | Total HTML-content attempts. |
+| `user_course_credits[].total_unique_html_attempts` | integer or null | Unique HTML contents attempted. |
+| `user_course_credits[].total_exam_attempts` | integer or null | Total exam attempts. |
+| `user_course_credits[].total_unique_exam_attempts` | integer or null | Unique exams attempted. |
+| `user_course_credits[].total_quiz_attempts` | integer or null | Total quiz attempts. |
+| `user_course_credits[].total_unique_quiz_attempts` | integer or null | Unique quizzes attempted. |
+| `user_course_credits[].video_watched_duration` | decimal string or null | Total video watch duration in seconds. |
+| `user_course_credits[].total_video_conference_attempts` | integer or null | Total video conference attempts. |
+| `user_course_credits[].total_unique_video_conference_attempts` | integer or null | Unique video conferences attempted. |
+| `user_course_credits[].total_attachment_attempts` | integer or null | Total attachment attempts. |
+| `user_course_credits[].total_unique_attachment_attempts` | integer or null | Unique attachments attempted. |
+| `user_course_credits[].total_live_stream_attempts` | integer or null | Total live stream attempts. |
+| `user_course_credits[].total_unique_live_stream_attempts` | integer or null | Unique live streams attempted. |
+| `user_course_credits[].total_assignment_attempts` | integer or null | Total assignment attempts. |
+| `user_course_credits[].total_unique_assignment_attempts` | integer or null | Unique assignments attempted. |
+| `user_course_credits[].total_unique_attempts` | integer | Total unique contents attempted across the content types above. |
+| `user_course_credits[].course_completion_percentage` | number | Completion percentage for the associated course. |
+
+`course_completion_percentage` is calculated as `total_unique_attempts / courses[].contents_count × 100`, rounded to two decimal places and capped at `100.0`. It is `0` when the course has zero contents or the student has no unique attempts. Match each progress record to its course with `user_course_credits[].course_id = courses[].id`.
+
+The response is paginated with `page` and `page_size` query parameters. The default page size is 100, and the response includes `count`, `next`, `previous`, `per_page`, and `results`. This endpoint does not define additional filters.
 
 </details>
