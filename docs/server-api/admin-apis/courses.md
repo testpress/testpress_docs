@@ -133,6 +133,267 @@ This endpoint allows you to get the list of courses.
 </details>
 
 <details>
+<summary><b> GET</b> https://lmsdemo.testpress.in/api/v3/admin/courses/:course_id/learners/ <br/> <b>Get Course Learners</b></summary>
+
+This endpoint returns student-wise progress and content attempt counts for a course. The response includes only active students who are enrolled in the course.
+
+### Parameters
+
+#### Path
+
+<table>
+  <tr>
+    <td>course_id</td>
+    <td>integer</td>
+    <td><b>Required.</b> ID of the course.</td>
+  </tr>
+</table>
+
+#### Query
+
+<table>
+  <tr>
+    <td>q</td>
+    <td>string</td>
+    <td>Searches the student's username, first name, email address, or phone number.</td>
+  </tr>
+  <tr>
+    <td>enrolled_from</td>
+    <td>date</td>
+    <td>Includes students enrolled on or after this date. Use <code>YYYY-MM-DD</code>.</td>
+  </tr>
+  <tr>
+    <td>enrolled_to</td>
+    <td>date</td>
+    <td>Includes students enrolled on or before this date. Use <code>YYYY-MM-DD</code>.</td>
+  </tr>
+  <tr>
+    <td>exams_taken_min</td>
+    <td>integer</td>
+    <td>Minimum number of unique exam attempts.</td>
+  </tr>
+  <tr>
+    <td>exams_taken_max</td>
+    <td>integer</td>
+    <td>Maximum number of unique exam attempts.</td>
+  </tr>
+  <tr>
+    <td>videos_watched_min</td>
+    <td>integer</td>
+    <td>Minimum number of unique video attempts.</td>
+  </tr>
+  <tr>
+    <td>videos_watched_max</td>
+    <td>integer</td>
+    <td>Maximum number of unique video attempts.</td>
+  </tr>
+  <tr>
+    <td>video_conference_attended_min</td>
+    <td>integer</td>
+    <td>Minimum number of unique video-conference attempts.</td>
+  </tr>
+  <tr>
+    <td>video_conference_attended_max</td>
+    <td>integer</td>
+    <td>Maximum number of unique video-conference attempts.</td>
+  </tr>
+  <tr>
+    <td>live_stream_attended_min</td>
+    <td>integer</td>
+    <td>Minimum number of unique live-stream attempts.</td>
+  </tr>
+  <tr>
+    <td>live_stream_attended_max</td>
+    <td>integer</td>
+    <td>Maximum number of unique live-stream attempts.</td>
+  </tr>
+  <tr>
+    <td>attachments_viewed_min</td>
+    <td>integer</td>
+    <td>Minimum number of unique attachment attempts.</td>
+  </tr>
+  <tr>
+    <td>attachments_viewed_max</td>
+    <td>integer</td>
+    <td>Maximum number of unique attachment attempts.</td>
+  </tr>
+  <tr>
+    <td>notes_viewed_min</td>
+    <td>integer</td>
+    <td>Minimum number of unique HTML-content attempts.</td>
+  </tr>
+  <tr>
+    <td>notes_viewed_max</td>
+    <td>integer</td>
+    <td>Maximum number of unique HTML-content attempts.</td>
+  </tr>
+  <tr>
+    <td>batches</td>
+    <td>integer</td>
+    <td>Filters by visible batch. Repeat this parameter to filter by multiple batches.</td>
+  </tr>
+  <tr>
+    <td>percentage_min</td>
+    <td>integer</td>
+    <td>Minimum course completion percentage.</td>
+  </tr>
+  <tr>
+    <td>percentage_max</td>
+    <td>integer</td>
+    <td>Maximum course completion percentage.</td>
+  </tr>
+  <tr>
+    <td>ordering</td>
+    <td>string</td>
+    <td>Sorts by <code>user__username</code>, <code>total_unique_attempts</code>, <code>total_unique_exam_attempts</code>, <code>total_unique_video_attempts</code>, <code>total_unique_video_conference_attempts</code>, <code>total_unique_live_stream_attempts</code>, <code>total_unique_attachment_attempts</code>, <code>total_unique_html_attempts</code>, or <code>total_unique_quiz_attempts</code>. Prefix a field with <code>-</code> for descending order.</td>
+  </tr>
+  <tr>
+    <td>page</td>
+    <td>integer</td>
+    <td>Page number. Defaults to <code>1</code>.</td>
+  </tr>
+  <tr>
+    <td>page_size</td>
+    <td>integer</td>
+    <td>Number of learners per page. Defaults to <code>100</code>.</td>
+  </tr>
+</table>
+
+#### Header
+
+<table>
+  <tr>
+    <td>Authorization</td>
+    <td>string</td>
+    <td><b>Required.</b> Format: <code>JWT &lt;your_token&gt;</code></td>
+  </tr>
+</table>
+
+### Response
+
+The top-level <code>course</code> object contains counts for the course's content types. Each item in <code>results</code> contains the student's unique attempt count for each content type.
+
+<details>
+<summary><b>200 OK</b></summary>
+<pre>
+
+{
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "per_page": 100,
+  "course": {
+    "id": 835,
+    "videos_count": 12,
+    "html_contents_count": 8,
+    "attachments_count": 4,
+    "exams_count": 6,
+    "video_conferences_count": 3,
+    "live_streams_count": 2,
+    "assignments_count": 1
+  },
+  "results": [
+    {
+      "id": 4821,
+      "user_id": 1639,
+      "name": "Aarav Mehta",
+      "email": "aarav@example.com",
+      "phone_number": "+1-555-0100",
+      "percentage": 47,
+      "video_attempts_count": 8,
+      "html_attempts_count": 3,
+      "attachment_attempts_count": 1,
+      "exam_attempts_count": 2,
+      "quiz_attempts_count": 0,
+      "video_conference_attempts_count": 2,
+      "live_stream_attempts_count": 1,
+      "assignment_attempts_count": 0
+    }
+  ]
+}
+</pre>
+</details>
+
+### Response fields
+
+<table>
+  <tr>
+    <td>id</td>
+    <td>integer</td>
+    <td>ID of the student's course-progress record. This is not the student's user ID.</td>
+  </tr>
+  <tr>
+    <td>user_id</td>
+    <td>integer</td>
+    <td>ID of the student. Use this field when identifying the student in other APIs.</td>
+  </tr>
+  <tr>
+    <td>name</td>
+    <td>string</td>
+    <td>Student's full name.</td>
+  </tr>
+  <tr>
+    <td>email</td>
+    <td>string</td>
+    <td>Student's email address.</td>
+  </tr>
+  <tr>
+    <td>phone_number</td>
+    <td>string or null</td>
+    <td>Student's phone number.</td>
+  </tr>
+  <tr>
+    <td>percentage</td>
+    <td>integer</td>
+    <td>Course completion percentage, calculated as <code>total unique content attempts × 100 ÷ total course contents</code>. It is <code>0</code> when the course has no contents.</td>
+  </tr>
+  <tr>
+    <td>video_attempts_count</td>
+    <td>integer</td>
+    <td>Number of unique video contents attempted by the student.</td>
+  </tr>
+  <tr>
+    <td>html_attempts_count</td>
+    <td>integer</td>
+    <td>Number of unique HTML contents attempted by the student.</td>
+  </tr>
+  <tr>
+    <td>attachment_attempts_count</td>
+    <td>integer</td>
+    <td>Number of unique attachments attempted by the student.</td>
+  </tr>
+  <tr>
+    <td>exam_attempts_count</td>
+    <td>integer</td>
+    <td>Number of unique exams attempted by the student.</td>
+  </tr>
+  <tr>
+    <td>quiz_attempts_count</td>
+    <td>integer</td>
+    <td>Number of unique quizzes attempted by the student.</td>
+  </tr>
+  <tr>
+    <td>video_conference_attempts_count</td>
+    <td>integer</td>
+    <td>Number of unique video conferences attempted by the student.</td>
+  </tr>
+  <tr>
+    <td>live_stream_attempts_count</td>
+    <td>integer</td>
+    <td>Number of unique live streams attempted by the student.</td>
+  </tr>
+  <tr>
+    <td>assignment_attempts_count</td>
+    <td>integer</td>
+    <td>Number of unique assignments attempted by the student.</td>
+  </tr>
+</table>
+
+</details>
+
+</details>
+
+<details>
 
 <summary> <b>GET</b> https://lmsdemo.testpress.in/api/v2.5/admin/courses/:id/ <br />
 <b>Get Course</b></summary>
