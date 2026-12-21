@@ -509,6 +509,7 @@ GET /api/v3/admin/chapter-content-attempts/
   - 5: Notes
   - 7: Video Conference
   - 8: Live Stream
+  - 9: Assignment
 
 **state** (int):
 - Status of the attempt. Possible values:
@@ -516,6 +517,189 @@ GET /api/v3/admin/chapter-content-attempts/
   - 1: Completed
   - 2: Pending Evaluation (in case of exams)
   - 3: Evaluation Completed (in case of exams)
+
+### Assignment attempts
+
+Set `content_type=9` to retrieve assignment attempts. You can filter the results by
+student with `user_ids` and by course with `course_ids`.
+
+#### Request examples
+
+<Tabs>
+<TabItem value="bash" label="cURL">
+
+```bash
+curl --request GET \
+  --url 'http://demo.testpress.in/api/v3/admin/chapter-content-attempts/?user_ids=123&content_type=9' \
+  --header 'authorization: JWT <admin-token>'
+
+curl --request GET \
+  --url 'http://demo.testpress.in/api/v3/admin/chapter-content-attempts/?user_ids=123&course_ids=456&content_type=9' \
+  --header 'authorization: JWT <admin-token>'
+```
+
+</TabItem>
+<TabItem value="rb" label="Ruby">
+
+```rb
+require 'uri'
+require 'net/http'
+
+url = URI("http://demo.testpress.in/api/v3/admin/chapter-content-attempts/?user_ids=123&content_type=9")
+http = Net::HTTP.new(url.host, url.port)
+request = Net::HTTP::Get.new(url)
+request["authorization"] = 'JWT <admin-token>'
+puts http.request(request).read_body
+
+url = URI("http://demo.testpress.in/api/v3/admin/chapter-content-attempts/?user_ids=123&course_ids=456&content_type=9")
+http = Net::HTTP.new(url.host, url.port)
+request = Net::HTTP::Get.new(url)
+request["authorization"] = 'JWT <admin-token>'
+puts http.request(request).read_body
+```
+
+</TabItem>
+<TabItem value="py" label="Python">
+
+```py
+import requests
+
+headers = {"authorization": "JWT <admin-token>"}
+base_url = "http://demo.testpress.in/api/v3/admin/chapter-content-attempts/"
+
+response = requests.get(
+    base_url,
+    params={"user_ids": 123, "content_type": 9},
+    headers=headers,
+)
+print(response.text)
+
+response = requests.get(
+    base_url,
+    params={"user_ids": 123, "course_ids": 456, "content_type": 9},
+    headers=headers,
+)
+print(response.text)
+```
+
+</TabItem>
+</Tabs>
+
+The response is paginated. It contains up to 250 records by default; use the
+`page` and `page_size` query parameters to navigate and size pages. The
+`content_attempts` records include the student ID, course and chapter IDs,
+assignment attempt state, and the `created` and `completed_on` timestamps.
+
+#### Assignment response
+
+The following abbreviated response shows the collections relevant to an
+assignment attempt. The API also returns the other standard collections in the
+`results` object.
+
+```json
+{
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "per_page": 250,
+  "results": {
+    "content_attempts": [
+      {
+        "id": 901,
+        "user_id": 123,
+        "course_id": 456,
+        "chapter_id": 78,
+        "chapter_content_id": 910,
+        "content_type": "none",
+        "content_type_name": "Assignment",
+        "state": "Pending Evaluation",
+        "remaining_time": null,
+        "assessment_id": null,
+        "user_video_conference_id": null,
+        "user_video_id": null,
+        "user_live_stream_id": null,
+        "user_content_id": null,
+        "user_attachment_id": null,
+        "correct_answers_count": null,
+        "incorrect_answers_count": null,
+        "created": "2025-01-15T10:30:00+05:30",
+        "completed_on": null,
+        "icon_class": "clipboard-list"
+      }
+    ],
+    "users": [
+      {
+        "id": 123,
+        "username": "student123",
+        "email": "student@example.com",
+        "phone": null
+      }
+    ],
+    "courses": [
+      {
+        "id": 456,
+        "title": "Physics Fundamentals",
+        "image": null,
+        "slug": "physics-fundamentals"
+      }
+    ],
+    "chapters": [
+      {
+        "id": 78,
+        "name": "Mechanics",
+        "description": "Core mechanics concepts",
+        "slug": "mechanics",
+        "course_id": 456
+      }
+    ],
+    "chapter_contents": [
+      {
+        "id": 910,
+        "order": 3,
+        "chapter_id": 78,
+        "free_preview": false,
+        "title": "Projectile Motion Assignment",
+        "course_id": 456,
+        "exam_id": null,
+        "content_id": null,
+        "video_id": null,
+        "attachment_id": null,
+        "content_type": "Assignment",
+        "content_type_name": "Assignment",
+        "start": null,
+        "end": null,
+        "description": "Solve the projectile motion problems.",
+        "template_type": null,
+        "subjects": [],
+        "cover_image": null,
+        "cover_image_medium": null,
+        "cover_image_small": null
+      }
+    ]
+  }
+}
+```
+
+Match `content_attempts[].chapter_content_id` with `chapter_contents[].id` to
+retrieve the assignment title and description. Use `course_id` and `chapter_id`
+to associate the attempt and content with the corresponding records in
+`courses` and `chapters`.
+
+For assignment attempts, `content_type_name` is `"Assignment"`; `content_type`
+is returned as `"none"`.
+
+`created` is the timestamp when the assignment attempt is created after the
+student submits the assignment. A resubmission updates the existing submission
+and its evaluation state; it does not create a new attempt record. The nullable
+`completed_on` field contains the timestamp recorded when the attempt is ended.
+
+#### Assignment states
+
+| State | Meaning |
+| ----------- | ----------- |
+| Pending Evaluation | The submitted assignment is awaiting evaluation, including when it is assigned to an evaluator, under review, or requires re-evaluation. |
+| Evaluation Completed | Evaluation is complete or a resubmission has been requested. Both outcomes use this API state. |
+| Completed | The evaluated assignment is published as complete. |
 
 
 <Tabs>
