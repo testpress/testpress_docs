@@ -297,12 +297,45 @@ This endpoint allows you to get all users.
 | Parameter        | Type        | Description |
 | ----------- | ----------- |----------- |
 | q    | string      | Filters by Username or Email |
+| created_since | datetime | Returns users whose record was created strictly after this timestamp. Use a timezone-aware ISO 8601 datetime, such as `2026-12-20T00:00:00Z` or `2026-12-20T05:30:00+05:30`. |
+| created_until | datetime | Returns users whose record was created strictly before this timestamp. Use a timezone-aware ISO 8601 datetime. |
+| modified_since | datetime | Returns users whose record was modified strictly after this timestamp. Use a timezone-aware ISO 8601 datetime. |
+| modified_until | datetime | Returns users whose record was modified strictly before this timestamp. Use a timezone-aware ISO 8601 datetime. |
+
+The `since` and `until` boundaries are exclusive: a user created or modified at exactly the supplied timestamp is not included. These filters apply to the user record's `created` and `modified` timestamps.
+
+Use `modified_since` with the timestamp from the last successful synchronization to retrieve user records modified afterward. This supports incremental synchronization with external systems, subject to the timestamp limitations described above.
 
 ### Examples:
 
 /api/v2.5/admin/users/?q=john
 
 /api/v2.5/admin/users/?q=test@gmail.com
+
+Retrieve users created after a timestamp:
+
+```bash
+curl --get 'https://demo.testpress.in/api/v2.5/admin/users/' \
+  --header 'Authorization: JWT <your_token>' \
+  --data-urlencode 'created_since=2026-12-20T00:00:00Z'
+```
+
+Retrieve users modified since the last synchronization:
+
+```bash
+curl --get 'https://demo.testpress.in/api/v2.5/admin/users/' \
+  --header 'Authorization: JWT <your_token>' \
+  --data-urlencode 'modified_since=2026-12-20T00:00:00Z'
+```
+
+Retrieve users modified within a specific time range:
+
+```bash
+curl --get 'https://demo.testpress.in/api/v2.5/admin/users/' \
+  --header 'Authorization: JWT <your_token>' \
+  --data-urlencode 'modified_since=2026-12-20T05:30:00+05:30' \
+  --data-urlencode 'modified_until=2026-12-21T05:30:00+05:30'
+```
 
 
 ### Fields
