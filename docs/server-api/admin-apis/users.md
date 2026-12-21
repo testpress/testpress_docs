@@ -286,6 +286,8 @@ func main() {
 
 ## View  All Users
 
+For individual student activity, performance, and attendance records, see [Student Reports](./student-reports.md).
+
 This endpoint allows you to get all users.
 
 ### HTTP Request
