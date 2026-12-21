@@ -391,8 +391,6 @@ The top-level <code>course</code> object contains counts for the course's conten
 
 </details>
 
-</details>
-
 <details>
 
 <summary> <b>GET</b> https://lmsdemo.testpress.in/api/v2.5/admin/courses/:id/ <br />
