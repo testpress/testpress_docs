@@ -148,7 +148,7 @@ Returns the video watch records for the user identified by `id`. Use the followi
 | `page` | Page number. |
 | `page_size` | Number of results per page. |
 
-`start_date` and `end_date` filter the watch record's `created` timestamp, not `last_watched_date`. Both boundaries are inclusive; `start_date` begins at `00:00:00` on the specified date and `end_date` includes the full specified day. `course` and `chapter` filter by the course or chapter containing the watched video content.
+`start_date` and `end_date` filter the watch record's `created` timestamp. `last_watched_date` reports when the record was last updated and is not a filter field. Both boundaries are inclusive; `start_date` begins at `00:00:00` on the specified date and `end_date` includes the full specified day. `course` and `chapter` filter by the course or chapter containing the watched video content.
 
 ```bash
 curl --request GET \
@@ -196,17 +196,17 @@ The response includes the following video progress fields:
 | --- | --- |
 | `id` | ID of the student's video watch record. |
 | `title` | Video title. |
-| `watched_duration` | Watched duration, formatted as a human-readable duration string. |
-| `total_duration` | Video duration, formatted as a human-readable duration string. |
-| `remaining_duration` | Remaining duration calculated from the video duration and watched progress. |
-| `watched_percentage` | Watched percentage from 0 to 100. |
+| `watched_duration` | Watched duration, formatted as a human-readable duration string; it can be `null`. |
+| `total_duration` | Video duration, formatted as a human-readable duration string; it can be `null`. |
+| `remaining_duration` | Remaining duration calculated from the video duration and watched progress; it can be `null`. |
+| `watched_percentage` | Watched percentage from 0 to 100, based on consolidated watched time and the video duration. |
 | `created` | Creation timestamp of the watch record. |
 | `last_watched_date` | Date and time when the video watch record was last updated. |
 | `course_title` | Title of the course containing the video. |
 | `chapter_name` | Name of the chapter containing the video. |
 | `content_created_date` | Date and time of the video content. |
 
-Durations are represented as strings such as `12 mins 30 seconds`; a duration can be `null` when the corresponding video duration or progress is unavailable. `watched_percentage` is based on consolidated watched time and the video duration.
+Durations are represented as strings such as `12 mins 30 seconds`.
 
 Example response:
 
@@ -240,7 +240,7 @@ Example response:
 GET /api/v2.5/admin/users/{id}/video_conference_attempts/
 ```
 
-Returns the student's video conference attempts. This endpoint does not return every scheduled conference class.
+Returns the student's video conference attempts.
 
 ```bash
 curl --request GET \
@@ -294,7 +294,7 @@ print(response.json())
 | `chapter_name` | Name of the chapter containing the conference. |
 | `content_created_date` | Date and time of the conference content. |
 
-`join_time`, `leave_time`, and `created` are datetime values in the API's normal ISO 8601 response format. A record with a missing join or leave timestamp is returned with the corresponding field as `null`; these records should not be treated as a complete schedule or as proof of full-class attendance.
+`join_time`, `leave_time`, and `created` are datetime values in the API's normal ISO 8601 response format. `join_time` and `leave_time` are `null` when the corresponding timestamp is not recorded.
 
 Example response:
 
@@ -326,7 +326,7 @@ Example response:
 GET /api/v2.5/admin/users/{id}/live_stream_attempts/
 ```
 
-Returns the student's live stream attempts. An attempt is recorded when the student opens the live stream content.
+Returns the student's live stream attempts. An attempt is recorded when the student starts the live stream.
 
 ```bash
 curl --request GET \
@@ -372,13 +372,11 @@ print(response.json())
 | --- | --- |
 | `id` | ID of the live stream attempt record. |
 | `title` | Live stream title. |
-| `duration` | Live stream duration, formatted as a duration string. This is not the student's actual viewing duration. |
+| `duration` | Configured duration of the live stream, formatted as a duration string. |
 | `created` | Creation timestamp of the attempt record. |
 | `course_title` | Title of the course containing the live stream. |
 | `chapter_name` | Name of the chapter containing the live stream. |
 | `content_created_date` | Date and time of the live stream content. |
-
-This response does not include a separate student viewing-duration field. The existence of an attempt record does not establish full attendance or completion of the live stream.
 
 Example response:
 
@@ -408,7 +406,7 @@ Example response:
 GET /api/v2.5/admin/users/{id}/standalone_classes/
 ```
 
-Returns ended standalone live classes made available to the user identified by `id`, excluding guest-only classes. A class is included when it is available to the student through its audience rules; public classes are included for students who joined them.
+Returns ended standalone live classes available to the user identified by `id`, excluding guest-only classes. Public classes appear after the student joins them.
 
 ```bash
 curl --request GET \
@@ -463,8 +461,6 @@ print(response.json())
 | `time_spent` | Student's recorded time in the class, formatted as a duration string; it is `null` when no time is recorded. |
 | `has_ai_summary` | Whether an AI summary is available for the class. |
 | `public_url` | Public URL for the class when one is available. |
-
-`attended` indicates that a join record exists. It does not apply a minimum attendance duration. `time_spent` is the student's recorded participation time and is distinct from the class `duration`.
 
 Example response:
 
