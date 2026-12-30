@@ -242,7 +242,9 @@ print(response.text)
 
 ```json
 {
-  "course_id and chapter_id must be provided together."
+  "non_field_errors": [
+    "course_id and chapter_id must be provided together."
+  ]
 }
 ```
 
