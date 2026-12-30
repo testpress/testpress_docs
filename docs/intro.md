@@ -133,3 +133,19 @@ The response will return an token which should be prefixed with JWT and included
 ```bash
 Authorization: JWT auth-token-string
 ```
+
+## Token validity
+
+- Admin authentication tokens do not expire automatically and remain valid indefinitely.
+- A token becomes invalid only when a new authentication token is generated, which immediately invalidates the previously generated token.
+
+## Token generation limits
+
+- The API allows a maximum of **10** authentication token generation requests per hour, with a **1-hour** cooldown period.
+- Generate the authentication token once and reuse the same token for all subsequent API requests rather than regenerating it repeatedly.
+
+:::caution
+
+Keep your authentication token confidential and avoid sharing it with unauthorized individuals.
+
+:::
