@@ -10,7 +10,7 @@ import TabItem from '@theme/TabItem';
 
 # Authentication
 
-You need to authentication token to access the private resources and to generate access token for playback via Testpress API
+You need an authentication token to access private resources and generate an access token for video playback via the Testpress API.
 
 ## Generate authentication token
 
