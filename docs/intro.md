@@ -14,15 +14,15 @@ You need an authentication token to access private resources and generate an acc
 
 ## Generate authentication token
 
-Make Post request to the below link with the credentials to generate an authentication token.
+To generate an authentication token, make a POST request to the following API endpoint with your admin credentials.
 
 
-**POST http://demo.testpress.in/api/v2.5/auth-token/ **
+**POST http://demo.testpress.in/api/v2.5/auth-token/**
 
 | Name        | Type        | Description |
 | ----------- | ----------- |----------- |
-| username    | string      | Username of the user |
-| password    | string      | Password of the user |
+| username    | string      | Admin username |
+| password    | string      | Admin password |
 
 
 ### Sample code
@@ -128,7 +128,7 @@ Replace demo with your institute subdomain hereafter everywhere.
 :::
 ### Response
 
-The response will return an token which should be prefixed with JWT and included in all API requests to the server in a header that looks like the following:
+The response will return a token which should be prefixed with JWT and included in all API requests to the server in a header that looks like the following:
 
 ```bash
 Authorization: JWT auth-token-string
